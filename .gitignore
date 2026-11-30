@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 workspace/*.gd
 workspace/.godot/
+docs_godot4/.embeddings_cache.json
+docs_godot4/.embeddings_cache.json
+workspace/*.tscn
