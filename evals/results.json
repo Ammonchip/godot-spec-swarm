@@ -1,0 +1,68 @@
+[
+  {
+    "id": "combat_system",
+    "files": "3/3",
+    "pass_at_1": "2/3",
+    "latency_s": 6.05,
+    "details": [
+      {
+        "filename": "health_component.gd",
+        "ok": true,
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "filename": "hitbox_2d.gd",
+        "ok": true,
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "filename": "hurtbox_2d.gd",
+        "ok": true,
+        "attempts": 2,
+        "error": ""
+      }
+    ]
+  },
+  {
+    "id": "inventory_system",
+    "files": "1/2",
+    "pass_at_1": "1/2",
+    "latency_s": 28.27,
+    "details": [
+      {
+        "filename": "item_data.gd",
+        "ok": true,
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "filename": "inventory_component.gd",
+        "ok": false,
+        "attempts": 3,
+        "error": "SCRIPT ERROR: Parse Error: Expected end of statement after expression, found \":\" instead.\n          at: GDScript::reload (res://inventory_component.gd:16)\nERROR: Failed to load script \"res://inventory_component.gd\" with error \"Parse error\".\n   at: load (modules/gdscript/gdscript_resource_format.cpp:46)"
+      }
+    ]
+  },
+  {
+    "id": "state_machine_2d",
+    "files": "2/2",
+    "pass_at_1": "2/2",
+    "latency_s": 6.09,
+    "details": [
+      {
+        "filename": "state.gd",
+        "ok": true,
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "filename": "state_machine.gd",
+        "ok": true,
+        "attempts": 1,
+        "error": ""
+      }
+    ]
+  }
+]
