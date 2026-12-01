@@ -1,0 +1,213 @@
+{
+  "timestamp_utc": "2026-12-01T00:01:16.015803+00:00",
+  "thread_id": "20261130_200053",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "summary": {
+    "llm_turns": 8,
+    "tool_calls_total": 7,
+    "tool_calls_ok": 7,
+    "redundant_tool_calls": 0,
+    "prompt_tokens": 15183,
+    "completion_tokens": 1314,
+    "total_tokens": 16497,
+    "llm_latency_s": 21.6,
+    "tool_latency_s": 0.74,
+    "total_latency_s": 22.34
+  },
+  "per_tool_counts": {
+    "list_workspace_files": 1,
+    "read_workspace_file": 3,
+    "search_godot_docs": 2,
+    "write_and_check_script": 1
+  },
+  "trajectory": [
+    "list_workspace_files",
+    "read_workspace_file",
+    "read_workspace_file",
+    "search_godot_docs",
+    "search_godot_docs",
+    "read_workspace_file",
+    "write_and_check_script"
+  ],
+  "spans": [
+    {
+      "span_type": "llm_call",
+      "step": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "latency_ms": 777.1,
+      "prompt_tokens": 702,
+      "completion_tokens": 16,
+      "total_tokens": 718,
+      "requested_tools": [
+        "list_workspace_files"
+      ]
+    },
+    {
+      "span_type": "tool_call",
+      "step": 1,
+      "tool_name": "list_workspace_files",
+      "args_summary": {},
+      "call_signature": "94a7e839e641",
+      "latency_ms": 0.3,
+      "status": "ok",
+      "output_preview": "{\"files\": [\"demo_arena.gd\", \"demo_playable.tscn\", \"enemy_patrol_2d.gd\", \"hazard_spike_2d.gd\", \"health_component.gd\", \"hitbox_2d.gd\", \"hurtbox_2d.gd\", \"inventory"
+    },
+    {
+      "span_type": "llm_call",
+      "step": 2,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "latency_ms": 672.8,
+      "prompt_tokens": 871,
+      "completion_tokens": 30,
+      "total_tokens": 901,
+      "requested_tools": [
+        "read_workspace_file"
+      ]
+    },
+    {
+      "span_type": "tool_call",
+      "step": 2,
+      "tool_name": "read_workspace_file",
+      "args_summary": {
+        "filename": "health_component.gd"
+      },
+      "call_signature": "84ef4c9b9b52",
+      "latency_ms": 0.2,
+      "status": "ok",
+      "output_preview": "class_name HealthComponent"
+    },
+    {
+      "span_type": "llm_call",
+      "step": 3,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "latency_ms": 2149.9,
+      "prompt_tokens": 1121,
+      "completion_tokens": 33,
+      "total_tokens": 1154,
+      "requested_tools": [
+        "read_workspace_file"
+      ]
+    },
+    {
+      "span_type": "tool_call",
+      "step": 3,
+      "tool_name": "read_workspace_file",
+      "args_summary": {
+        "filename": "hitbox_2d.gd"
+      },
+      "call_signature": "da0bf72961b1",
+      "latency_ms": 0.2,
+      "status": "ok",
+      "output_preview": "class_name Hitbox2D"
+    },
+    {
+      "span_type": "llm_call",
+      "step": 4,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "latency_ms": 660.6,
+      "prompt_tokens": 1342,
+      "completion_tokens": 49,
+      "total_tokens": 1391,
+      "requested_tools": [
+        "search_godot_docs"
+      ]
+    },
+    {
+      "span_type": "tool_call",
+      "step": 4,
+      "tool_name": "search_godot_docs",
+      "args_summary": {
+        "query": "Godot 4 tween area2d example",
+        "top_k": 5
+      },
+      "call_signature": "e2085cd40a42",
+      "latency_ms": 254.1,
+      "status": "ok",
+      "output_preview": "--- Fonte: tweens_and_timers.md (RRF=0.0328) ---"
+    },
+    {
+      "span_type": "llm_call",
+      "step": 5,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "latency_ms": 659.6,
+      "prompt_tokens": 1843,
+      "completion_tokens": 54,
+      "total_tokens": 1897,
+      "requested_tools": [
+        "search_godot_docs"
+      ]
+    },
+    {
+      "span_type": "tool_call",
+      "step": 5,
+      "tool_name": "search_godot_docs",
+      "args_summary": {
+        "query": "Godot 4 Area2D signal body_entered take_damage",
+        "top_k": 5
+      },
+      "call_signature": "688a68c1de0c",
+      "latency_ms": 259.7,
+      "status": "ok",
+      "output_preview": "--- Fonte: character_body_2d.md (RRF=0.0323) ---"
+    },
+    {
+      "span_type": "llm_call",
+      "step": 6,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "latency_ms": 677.0,
+      "prompt_tokens": 2251,
+      "completion_tokens": 35,
+      "total_tokens": 2286,
+      "requested_tools": [
+        "read_workspace_file"
+      ]
+    },
+    {
+      "span_type": "tool_call",
+      "step": 6,
+      "tool_name": "read_workspace_file",
+      "args_summary": {
+        "filename": "hazard_spike_2d.gd"
+      },
+      "call_signature": "fd44ff1b90f8",
+      "latency_ms": 0.2,
+      "status": "ok",
+      "output_preview": "class_name HazardSpike2D"
+    },
+    {
+      "span_type": "llm_call",
+      "step": 7,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "latency_ms": 12640.5,
+      "prompt_tokens": 3090,
+      "completion_tokens": 831,
+      "total_tokens": 3921,
+      "requested_tools": [
+        "write_and_check_script"
+      ]
+    },
+    {
+      "span_type": "tool_call",
+      "step": 7,
+      "tool_name": "write_and_check_script",
+      "args_summary": {
+        "filename": "hazard_spike_2d.gd",
+        "code": "<2663 chars>"
+      },
+      "call_signature": "76d38939750c",
+      "latency_ms": 223.6,
+      "status": "ok",
+      "output_preview": "SUCESSO: 'hazard_spike_2d.gd' compilado sem erros no Godot 4."
+    },
+    {
+      "span_type": "llm_call",
+      "step": 8,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "latency_ms": 3359.5,
+      "prompt_tokens": 3963,
+      "completion_tokens": 266,
+      "total_tokens": 4229,
+      "requested_tools": []
+    }
+  ]
+}
