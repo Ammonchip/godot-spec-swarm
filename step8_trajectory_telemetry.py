@@ -308,12 +308,12 @@ def reporter_node(state: TelemetryAgentState) -> dict:
 
 
 def should_continue(state: TelemetryAgentState) -> Literal["tools", "reporter"]:
+    if not state["messages"][-1].get("tool_calls"):
+        return "reporter"
     if state.get("steps", 0) >= 10:
         print("   [GUARDRAIL] Limite de 10 turnos atingido — gerando relatório.")
         return "reporter"
-    if state["messages"][-1].get("tool_calls"):
-        return "tools"
-    return "reporter"
+    return "tools"
 
 
 builder = StateGraph(TelemetryAgentState)
