@@ -202,6 +202,17 @@ def tool_executor_node(state: TelemetryAgentState) -> dict:
         fn_name = tc["function"]["name"]
         raw_args = tc["function"]["arguments"]
 
+        prior_rag_calls = sum(
+            1 for s in state.get("spans", [])
+            if s["span_type"] == "tool_call" and s["tool_name"] == "search_godot_docs"
+        )
+        if fn_name == "search_godot_docs" and prior_rag_calls >= 3:
+            result = (
+                "LIMITE DE BUSCA ATINGIDO: Você já realizou 3 consultas na documentação. "
+                "Use as informações já recuperadas para escrever e compilar o script com `write_and_check_script`."
+            )
+            status = "budget_blocked"
+
         t0 = time.perf_counter()
         try:
             args = json.loads(raw_args) if raw_args else {}
@@ -257,6 +268,11 @@ def reporter_node(state: TelemetryAgentState) -> dict:
     redundant_calls = len(tool_spans) - len(unique_signatures)
     ok_calls = sum(1 for s in tool_spans if s["status"] == "ok")
 
+    task_completed = any(
+        s["tool_name"] == "write_and_check_script" and s["status"] == "ok"
+        for s in tool_spans
+    )
+
     per_tool_counts: dict[str, int] = {}
     for name in trajectory:
         per_tool_counts[name] = per_tool_counts.get(name, 0) + 1
@@ -276,6 +292,7 @@ def reporter_node(state: TelemetryAgentState) -> dict:
             "llm_latency_s": llm_time_s,
             "tool_latency_s": tool_time_s,
             "total_latency_s": round(llm_time_s + tool_time_s, 2),
+            "task_completed": task_completed,
         },
         "per_tool_counts": per_tool_counts,
         "trajectory": trajectory,
@@ -349,6 +366,7 @@ if __name__ == "__main__":
     print(f"Turnos LLM:          {s['llm_turns']}")
     print(f"Chamadas de Tools:   {s['tool_calls_total']} (OK={s['tool_calls_ok']}, Redundantes={s['redundant_tool_calls']})")
     print(f"Contagem por Tool:   {rep['per_tool_counts']}")
+    print(f"Concluída:           {s['task_completed']}")
     print(f"Trajetória:          {' -> '.join(rep['trajectory'])}")
     print(f"Tokens Totais:       {s['total_tokens']} (prompt={s['prompt_tokens']}, completion={s['completion_tokens']})")
     print(f"Latência Total:      {s['total_latency_s']}s (LLM={s['llm_latency_s']}s | Tools={s['tool_latency_s']}s)")
