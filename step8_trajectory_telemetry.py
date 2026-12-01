@@ -206,12 +206,28 @@ def tool_executor_node(state: TelemetryAgentState) -> dict:
             1 for s in state.get("spans", [])
             if s["span_type"] == "tool_call" and s["tool_name"] == "search_godot_docs"
         )
-        if fn_name == "search_godot_docs" and prior_rag_calls >= 3:
-            result = (
-                "LIMITE DE BUSCA ATINGIDO: Você já realizou 3 consultas na documentação. "
-                "Use as informações já recuperadas para escrever e compilar o script com `write_and_check_script`."
-            )
-            status = "budget_blocked"
+
+        for tc in last_msg.get("tool_calls", []):
+            fn_name = tc["function"]["name"]
+            raw_args = tc["function"]["arguments"]
+
+            t0 = time.perf_counter()
+            try:
+                args = json.loads(raw_args) if raw_args else {}
+                if fn_name == "search_godot_docs" and prior_rag_calls >= 3:
+                    result = (
+                        "LIMITE DE BUSCA ATINGIDO: Você já fez 3 consultas na documentação. "
+                        "Use os trechos já recuperados e chame `write_and_check_script` agora."
+                    )
+                else:
+                    if fn_name == "search_godot_docs":
+                        prior_rag_calls += 1
+                    fn = TOOL_REGISTRY.get(fn_name)
+                    result = fn(**args) if fn else f"Erro: ferramenta '{fn_name}' desconhecida."
+            except Exception as e:
+                args = {}
+                result = f"Erro ao executar '{fn_name}': {e}"
+            latency_ms = round((time.perf_counter() - t0) * 1000, 1)
 
         t0 = time.perf_counter()
         try:
@@ -310,8 +326,8 @@ def reporter_node(state: TelemetryAgentState) -> dict:
 def should_continue(state: TelemetryAgentState) -> Literal["tools", "reporter"]:
     if not state["messages"][-1].get("tool_calls"):
         return "reporter"
-    if state.get("steps", 0) >= 10:
-        print("   [GUARDRAIL] Limite de 10 turnos atingido — gerando relatório.")
+    if state.get("steps", 0) >= 12:
+        print("   [GUARDRAIL] Limite de 12 turnos atingido — gerando relatório.")
         return "reporter"
     return "tools"
 
